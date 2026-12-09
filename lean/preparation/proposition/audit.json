@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "K_i and P_j have i and j vertices. The lower bounds ensure a nontrivial connected product. The boundary j=1 is excluded in the source.",
+      "clause": "parameters",
+      "conclusion": "Both parameters independently range over integers greater than one, exactly represented by naturals with lower bound two. There is no ordering constraint between i and j.",
+      "definitions": "Both parameters independently range over integers greater than one, exactly represented by naturals with lower bound two. There is no ordering constraint between i and j.",
+      "dependencies": "Frozen Target.lean and pinned Mathlib SimpleGraph.Hasse, LapMatrix and Prod definitions, together with the sandpile-group equivalence stated in the paper.",
+      "hypotheses": "K_i and P_j have i and j vertices. The lower bounds ensure a nontrivial connected product. The boundary j=1 is excluded in the source.",
+      "nonvacuity": "The exceptional K₄ □ P₂ has the property at every sink by Proposition 6.3 and the compiled upstream result. Both parameters satisfy the source bounds.",
+      "quantifiers": "Both parameters independently range over integers greater than one, exactly represented by naturals with lower bound two. There is no ordering constraint between i and j.",
+      "scope_and_credit": "Gao and Li, arXiv:2008.10079v1 (23 August 2020), §6 Conjecture 6.4 (p. 24); Definitions 2.1 and 2.3 (pp. 3, 5), Lemma 3.1 (p. 7), Definition 3.2 (p. 8), Cartesian product (pp. 21–22).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For i,j ≥ 2 the factors and their Cartesian product are finite, simple, undirected and connected.",
+      "clause": "cartesian-product",
+      "conclusion": "Fin i × Fin j is the Cartesian vertex set. The top simple graph is complete, pathGraph j has j vertices and consecutive adjacency, and boxProd_adj gives precisely the Cartesian adjacency rule.",
+      "definitions": "Fin i × Fin j is the Cartesian vertex set. The top simple graph is complete, pathGraph j has j vertices and consecutive adjacency, and boxProd_adj gives precisely the Cartesian adjacency rule.",
+      "dependencies": "Frozen Target.lean and pinned Mathlib SimpleGraph.Hasse, LapMatrix and Prod definitions, together with the sandpile-group equivalence stated in the paper.",
+      "hypotheses": "For i,j ≥ 2 the factors and their Cartesian product are finite, simple, undirected and connected.",
+      "nonvacuity": "The exceptional K₄ □ P₂ has the property at every sink by Proposition 6.3 and the compiled upstream result. Both parameters satisfy the source bounds.",
+      "quantifiers": "Fin i × Fin j is the Cartesian vertex set. The top simple graph is complete, pathGraph j has j vertices and consecutive adjacency, and boxProd_adj gives precisely the Cartesian adjacency rule.",
+      "scope_and_credit": "Gao and Li, arXiv:2008.10079v1 (23 August 2020), §6 Conjecture 6.4 (p. 24); Definitions 2.1 and 2.3 (pp. 3, 5), Lemma 3.1 (p. 7), Definition 3.2 (p. 8), Cartesian product (pp. 21–22).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonsink subtype excludes the sink. Degrees remain those of the original graph, including edges incident to the sink.",
+      "clause": "maximal-stable",
+      "conclusion": "The full graph degree is cast to integers before subtracting one. Definition 2.1 gives this value for every nonsink vertex, and the paper establishes that the configuration is recurrent.",
+      "definitions": "The full graph degree is cast to integers before subtracting one. Definition 2.1 gives this value for every nonsink vertex, and the paper establishes that the configuration is recurrent.",
+      "dependencies": "Frozen Target.lean and pinned Mathlib SimpleGraph.Hasse, LapMatrix and Prod definitions, together with the sandpile-group equivalence stated in the paper.",
+      "hypotheses": "The nonsink subtype excludes the sink. Degrees remain those of the original graph, including edges incident to the sink.",
+      "nonvacuity": "The exceptional K₄ □ P₂ has the property at every sink by Proposition 6.3 and the compiled upstream result. Both parameters satisfy the source bounds.",
+      "quantifiers": "The full graph degree is cast to integers before subtracting one. Definition 2.1 gives this value for every nonsink vertex, and the paper establishes that the configuration is recurrent.",
+      "scope_and_credit": "Gao and Li, arXiv:2008.10079v1 (23 August 2020), §6 Conjecture 6.4 (p. 24); Definitions 2.1 and 2.3 (pp. 3, 5), Lemma 3.1 (p. 7), Definition 3.2 (p. 8), Cartesian product (pp. 21–22).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unrestricted firing permits arbitrary integer witnesses. No nonnegativity restriction on firing counts is required. G.degree retains edges incident to the sink.",
+      "clause": "reduced-laplacian",
+      "conclusion": "The subscripts restrict both indices to nonsink vertices while each entry is from the full integer Laplacian. The integer witness gives precisely membership in the reduced Laplacian image. Section 2 identifies this membership with zero class, which for recurrent m_G is equivalent to being the recurrent identity.",
+      "definitions": "The subscripts restrict both indices to nonsink vertices while each entry is from the full integer Laplacian. The integer witness gives precisely membership in the reduced Laplacian image. Section 2 identifies this membership with zero class, which for recurrent m_G is equivalent to being the recurrent identity.",
+      "dependencies": "Frozen Target.lean and pinned Mathlib SimpleGraph.Hasse, LapMatrix and Prod definitions, together with the sandpile-group equivalence stated in the paper.",
+      "hypotheses": "Unrestricted firing permits arbitrary integer witnesses. No nonnegativity restriction on firing counts is required. G.degree retains edges incident to the sink.",
+      "nonvacuity": "The exceptional K₄ □ P₂ has the property at every sink by Proposition 6.3 and the compiled upstream result. Both parameters satisfy the source bounds.",
+      "quantifiers": "The subscripts restrict both indices to nonsink vertices while each entry is from the full integer Laplacian. The integer witness gives precisely membership in the reduced Laplacian image. Section 2 identifies this membership with zero class, which for recurrent m_G is equivalent to being the recurrent identity.",
+      "scope_and_credit": "Gao and Li, arXiv:2008.10079v1 (23 August 2020), §6 Conjecture 6.4 (p. 24); Definitions 2.1 and 2.3 (pp. 3, 5), Lemma 3.1 (p. 7), Definition 3.2 (p. 8), Cartesian product (pp. 21–22).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both factors are nonempty under the given bounds. The exceptional pair has eight possible sinks, all covered by the same quantified claim.",
+      "clause": "every-sink",
+      "conclusion": "Definition 3.2 requires every sink. Each call of GaoLiMaximalIdentityAt supplies its own integer vector, as required by the source.",
+      "definitions": "Definition 3.2 requires every sink. Each call of GaoLiMaximalIdentityAt supplies its own integer vector, as required by the source.",
+      "dependencies": "Frozen Target.lean and pinned Mathlib SimpleGraph.Hasse, LapMatrix and Prod definitions, together with the sandpile-group equivalence stated in the paper.",
+      "hypotheses": "Both factors are nonempty under the given bounds. The exceptional pair has eight possible sinks, all covered by the same quantified claim.",
+      "nonvacuity": "The exceptional K₄ □ P₂ has the property at every sink by Proposition 6.3 and the compiled upstream result. Both parameters satisfy the source bounds.",
+      "quantifiers": "Definition 3.2 requires every sink. Each call of GaoLiMaximalIdentityAt supplies its own integer vector, as required by the source.",
+      "scope_and_credit": "Gao and Li, arXiv:2008.10079v1 (23 August 2020), §6 Conjecture 6.4 (p. 24); Definitions 2.1 and 2.3 (pp. 3, 5), Lemma 3.1 (p. 7), Definition 3.2 (p. 8), Cartesian product (pp. 21–22).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source proves j=2,3 and reports bounded SageMath checks through 50. The conjecture asks about the full unbounded range. The pinned upstream proof gives the reverse direction at every sink and excludes every other pair.",
+      "clause": "classification",
+      "conclusion": "Conjecture 6.4 asserts the unique exceptional product; Proposition 6.3 supplies the positive direction. The independent parameters and both directions are retained.",
+      "definitions": "Conjecture 6.4 asserts the unique exceptional product; Proposition 6.3 supplies the positive direction. The independent parameters and both directions are retained.",
+      "dependencies": "Frozen Target.lean and pinned Mathlib SimpleGraph.Hasse, LapMatrix and Prod definitions, together with the sandpile-group equivalence stated in the paper.",
+      "hypotheses": "The source proves j=2,3 and reports bounded SageMath checks through 50. The conjecture asks about the full unbounded range. The pinned upstream proof gives the reverse direction at every sink and excludes every other pair.",
+      "nonvacuity": "The exceptional K₄ □ P₂ has the property at every sink by Proposition 6.3 and the compiled upstream result. Both parameters satisfy the source bounds.",
+      "quantifiers": "Conjecture 6.4 asserts the unique exceptional product; Proposition 6.3 supplies the positive direction. The independent parameters and both directions are retained.",
+      "scope_and_credit": "Gao and Li, arXiv:2008.10079v1 (23 August 2020), §6 Conjecture 6.4 (p. 24); Definitions 2.1 and 2.3 (pp. 3, 5), Lemma 3.1 (p. 7), Definition 3.2 (p. 8), Cartesian product (pp. 21–22).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b3418ad3a48988e7d0b99d9525529b30c9c648672d0a0d21a7ffd0f90e32981",
+  "repository": "lean4human/L4H-20261209-014856-1DD4-GaoLiCliquePathMaximalIdentity",
+  "reviewer_operation": "site-review-ctVrnga2yb93YZdqFv2AYkNIeSbxrsQDYLxtWv6bi6o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review entry fixes source revision abcb64fcb61cc3ad5e3d0857b48ff501c6d6c422 and target SHA-256 d326d5dcd03cdd8c5c21d317ce1cbb07f98455827ee99212846cbd5c9625802e. The frozen README, preparation text, exact Target.lean, production administrator content and both publication languages agree with the original request. The source PDF was independently extracted and all four named open questions in v1 were accounted for. The Lean target uses exactly the independent parameter bounds, Cartesian adjacency, full degrees, nonsink rows and columns, existential integer vector for each sink, and the biconditional conclusion. The paper supplies the equivalence of the recurrent identity and zero reduced Laplacian class for the recurrent maximal stable configuration. The exact frozen target and unchanged Solution.lean were compiled independently with Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, all eight required source modules from TrureTuring commit 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2, and autoImplicit=false for the target and solution. The target, upstream result and solution axiom closures contain only propext, Classical.choice and Quot.sound. The solution transfers the exact all-sink result, including arbitrary j≥3. The source dossier records an unfinished upstream internal audit of path_neighbor_sum; this local kernel check independently recompiles that dependency and the complete result. Topic admission and formal paper-proof verification remain pending.",
+  "source_digest": "d6d5dde528c176717a5db10d93ec4c6ffc581c8ec1ccaeb019bd2d9f0c6929de",
+  "target_id": "proposition"
+}
