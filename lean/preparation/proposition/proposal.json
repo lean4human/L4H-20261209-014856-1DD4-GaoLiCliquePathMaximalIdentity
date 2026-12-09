@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all integers $i,j>1$, let $K_i$ be the complete graph on $i$ vertices and $P_j$ the path on $j$ vertices.",
+      "id": "parameters",
+      "lean_fragment": "∀ i j : ℕ, 2 ≤ i → 2 ≤ j →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its vertices are pairs. Two vertices are adjacent when one coordinate agrees and the other two coordinates are adjacent in their factor graph.",
+      "id": "cartesian-product",
+      "lean_fragment": "let G := (⊤ : SimpleGraph (Fin i)).boxProd (SimpleGraph.pathGraph j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At a sink $s$, the maximal stable configuration assigns $\\deg_G(v)-1$ chips to each $v\\ne s$.",
+      "id": "maximal-stable",
+      "lean_fragment": "(G.degree v.1 : ℤ) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $L_s$ is obtained by deleting row and column $s$ from the integer Laplacian $D(G)-A(G)$, so the diagonal keeps the degrees in $G$.",
+      "id": "reduced-laplacian",
+      "lean_fragment": "exact ∃ f : {v : Fin i × Fin j // v ≠ s} → ℤ,\n    ∀ v : {v : Fin i × Fin j // v ≠ s},\n      (∑ w : {v : Fin i × Fin j // v ≠ s}, G.lapMatrix ℤ v.1 w.1 * f w) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The complete maximal identity property means this configuration is the recurrent identity for every choice of $s$.",
+      "id": "every-sink",
+      "lean_fragment": "∀ s : Fin i × Fin j, GaoLiMaximalIdentityAt i j s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\quad\\Longleftrightarrow\\quad i=4\\ \\text{and}\\ j=2.",
+      "id": "classification",
+      "lean_fragment": "((∀ s : Fin i × Fin j, GaoLiMaximalIdentityAt i j s) ↔ (i = 4 ∧ j = 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-abcb64fcb61cc3ad5e3d0857b48ff501c6d6c422",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the all-sink integer-image classification with independent i,j≥2. The cited fixed TrureTuring result proves both directions for the full range.",
+      "credit": "Yibo Gao and Rupert Li proposed Conjecture 6.4 in arXiv:2008.10079v1 (23 August 2020), proving Proposition 6.3 and the j=2,3 cases in the same paper. TrureTuring supplies the complete formal integer-image classification.",
+      "motivation": "Gao and Li study compatibility of recurrent identities under changing the sink. Conjecture 6.4 classifies the Cartesian products of two familiar graph families whose degree-minus-one configurations represent the recurrent identity for every sink.",
+      "statement": "For all integers $i,j>1$, let $K_i$ be the complete graph on $i$ vertices and $P_j$ the path on $j$ vertices. Gao and Li conjecture the following classification for their Cartesian product.\n\n$$\n\\bigl[K_i\\mathbin{\\square} P_j\\ \\text{has the complete maximal identity property}\\bigr]\n\\quad\\Longleftrightarrow\\quad i=4\\ \\text{and}\\ j=2.\n$$",
+      "title": "Gao–Li Conjecture 6.4 on complete maximal identity of Cartesian clique–path products"
+    },
+    "zh": {
+      "contribution": "冻结目标保留独立参数 i,j≥2，并使用等价的逐汇点整数约化拉普拉斯像条件。固定的 TrureTuring 定理给出全范围的双向证明。",
+      "credit": "Yibo Gao 与 Rupert Li 在 arXiv:2008.10079v1（2020 年 8 月 23 日）提出猜想 6.4，并在同文给出命题 6.3 及 j=2、3 的证明。TrureTuring 提供完整的整数像分类形式证明。",
+      "motivation": "Gao 与 Li 研究改变汇点时沙堆群重现单位元的相容性。猜想 6.4 刻画完全图与路径图的笛卡尔积何时对每个汇点都具有极大稳定配置为重现单位元的性质。",
+      "statement": "对任意整数 $i,j>1$，令 $K_i$ 为有 $i$ 个顶点的完全图，$P_j$ 为有 $j$ 个顶点的路径图。Gao 与 Li 对两者的笛卡尔积提出以下分类猜想。\n\n$$\n\\bigl[K_i\\mathbin{\\square} P_j\\ \\text{具有完全极大恒等性质}\\bigr]\n\\quad\\Longleftrightarrow\\quad i=4\\ \\text{且}\\ j=2.\n$$",
+      "title": "Gao–Li 猜想 6.4：完全图与路径图笛卡尔积的完全极大恒等性质"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-014856-1DD4-GaoLiCliquePathMaximalIdentity",
+  "review_scope": {
+    "boundary_cases": "i=2 or j=2 are included. i=1 and j=1 are excluded by the source. The graph has at least four vertices and every sink is admissible.",
+    "correspondence": {
+      "conclusion": "For every pair of allowed parameters, the all-sink reduced integer Laplacian image condition holds if and only if i=4 and j=2.",
+      "correspondence": "Both parameters independently range over integers greater than one, exactly represented by naturals with lower bound two. There is no ordering constraint between i and j. Fin i × Fin j is the Cartesian vertex set. The top simple graph is complete, pathGraph j has j vertices and consecutive adjacency, and boxProd_adj gives precisely the Cartesian adjacency rule. The full graph degree is cast to integers before subtracting one. Definition 2.1 gives this value for every nonsink vertex, and the paper establishes that the configuration is recurrent. The subscripts restrict both indices to nonsink vertices while each entry is from the full integer Laplacian. The integer witness gives precisely membership in the reduced Laplacian image. Section 2 identifies this membership with zero class, which for recurrent m_G is equivalent to being the recurrent identity. Definition 3.2 requires every sink. Each call of GaoLiMaximalIdentityAt supplies its own integer vector, as required by the source. Conjecture 6.4 asserts the unique exceptional product; Proposition 6.3 supplies the positive direction. The independent parameters and both directions are retained.",
+      "definitions": "Definition 2.1, maximal stable configuration m_G(v)=deg_G(v)−1; §2, reduced Laplacian integer quotient and unique recurrent representative; Definition 2.3, recurrent identity; Lemma 3.1; Definition 3.2, maximal identity at every sink. Cartesian product adjacency is defined on pp. 21–22.",
+      "hypotheses": "Independent i,j≥2. K_i and P_j are finite simple connected graphs. The sink may be any vertex of their Cartesian product.",
+      "reviewer": "site-review-ctVrnga2yb93YZdqFv2AYkNIeSbxrsQDYLxtWv6bi6o",
+      "scope": "Gao and Li, arXiv:2008.10079v1 (23 August 2020), §6 Conjecture 6.4 (p. 24); Definitions 2.1 and 2.3 (pp. 3, 5), Lemma 3.1 (p. 7), Definition 3.2 (p. 8), Cartesian product (pp. 21–22). The paper proves the special cases j=2,3 on pp. 24–25 and reports verification for 1<i,j≤50. The fixed TrureTuring declaration SandpileCompleteMaximalIdentity.result proves the full classification in the equivalent reduced integer Laplacian formulation. The other source questions are Question 3.5, Conjecture 5.3 and Conjecture 6.2, each independently scoped in this batch.",
+      "source_statement": "Conjecture 6.4: For i,j ∈ ℤ greater than one, the only Cartesian clique–path product with complete maximal identity is K₄ □ P₂. Proposition 6.3 proves the exceptional product."
+    },
+    "dependencies": "Mathlib SimpleGraph.Hasse, LapMatrix, Prod and the paper’s recurrent-identity characterization. Independently compiled target and exact solution with the pinned TrureTuring source.",
+    "domains": "All i,j∈ℕ with i,j≥2; Fin i×Fin j; integer vectors on the vertices other than the chosen sink.",
+    "nonvacuity": "Proposition 6.3 establishes K₄ □ P₂. The fixed Lean proof constructs an integer witness for each of its eight sinks.",
+    "preparer": "site-publication-abcb64fcb61cc3ad5e3d0857b48ff501c6d6c422",
+    "reviewer": "site-review-ctVrnga2yb93YZdqFv2AYkNIeSbxrsQDYLxtWv6bi6o",
+    "source_sha256": "d6d5dde528c176717a5db10d93ec4c6ffc581c8ec1ccaeb019bd2d9f0c6929de",
+    "target_digest": "d326d5dcd03cdd8c5c21d317ce1cbb07f98455827ee99212846cbd5c9625802e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yibo Gao",
+      "Rupert Li"
+    ],
+    "locator": "arXiv:2008.10079v1, §6, Conjecture 6.4, printed and PDF p. 24.",
+    "path": "README.md",
+    "prior_credit": "Gao and Li, Proposition 6.3 and the proof on pp. 24–25, prove that K₄ □ P₂ has the property, exclude all other clique sizes for j = 2, and exclude all i > 1 for j = 3. They report a SageMath check for 1 < i, j ≤ 50. TrureTuring's SandpileCompleteMaximalIdentity.result proves the full classification in the paper's equivalent reduced integer Laplacian formulation.",
+    "revision": "abcb64fcb61cc3ad5e3d0857b48ff501c6d6c422",
+    "sha256": "d6d5dde528c176717a5db10d93ec4c6ffc581c8ec1ccaeb019bd2d9f0c6929de"
+  },
+  "source_digest": "d6d5dde528c176717a5db10d93ec4c6ffc581c8ec1ccaeb019bd2d9f0c6929de",
+  "sources": {
+    "README.md": {
+      "sha256": "d6d5dde528c176717a5db10d93ec4c6ffc581c8ec1ccaeb019bd2d9f0c6929de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Combinatorics.SimpleGraph.Prod\n\nopen scoped BigOperators\n\n/-- The maximal stable configuration lies in the integer Laplacian image at sink `s`. -/\ndef GaoLiMaximalIdentityAt (i j : ℕ) (s : Fin i × Fin j) : Prop := by\n  classical\n  let G := (⊤ : SimpleGraph (Fin i)).boxProd (SimpleGraph.pathGraph j)\n  exact ∃ f : {v : Fin i × Fin j // v ≠ s} → ℤ,\n    ∀ v : {v : Fin i × Fin j // v ≠ s},\n      (∑ w : {v : Fin i × Fin j // v ≠ s}, G.lapMatrix ℤ v.1 w.1 * f w) =\n        (G.degree v.1 : ℤ) - 1\n\n/-- Gao–Li Conjecture 6.4, in the equivalent reduced integer Laplacian formulation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ i j : ℕ, 2 ≤ i → 2 ≤ j →\n    ((∀ s : Fin i × Fin j, GaoLiMaximalIdentityAt i j s) ↔ (i = 4 ∧ j = 2))\n",
+    "state": "preparing",
+    "target_digest": "d326d5dcd03cdd8c5c21d317ce1cbb07f98455827ee99212846cbd5c9625802e"
+  },
+  "target_id": "proposition"
+}
