@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-014856-1DD4-GaoLiCliquePathMaximalIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For all integers $i,j>1$, let $K_i$ be the complete graph on $i$ vertices and $P_j$ the path on $j$ vertices. Gao and Li conjecture the following classification for their Cartesian product.\n\n$$\n\\bigl[K_i\\mathbin{\\square} P_j\\ \\text{has the complete maximal identity property}\\bigr]\n\\quad\\Longleftrightarrow\\quad i=4\\ \\text{and}\\ j=2.\n$$",
+          "title": "Gao–Li Conjecture 6.4 on complete maximal identity of Cartesian clique–path products",
+          "value": "This classification determines exactly when the degree-minus-one configuration represents the sandpile-group identity simultaneously for all sinks in an infinite family of Cartesian graph products."
+        },
+        "zh": {
+          "statement": "对任意整数 $i,j>1$，令 $K_i$ 为有 $i$ 个顶点的完全图，$P_j$ 为有 $j$ 个顶点的路径图。Gao 与 Li 对两者的笛卡尔积提出以下分类猜想。\n\n$$\n\\bigl[K_i\\mathbin{\\square} P_j\\ \\text{具有完全极大恒等性质}\\bigr]\n\\quad\\Longleftrightarrow\\quad i=4\\ \\text{且}\\ j=2.\n$$",
+          "title": "Gao–Li 猜想 6.4：完全图与路径图笛卡尔积的完全极大恒等性质",
+          "value": "这一分类确定了在完全图与路径图的无穷笛卡尔积族中，何时由顶点度数减一得到的配置能同时代表每个汇点对应的沙堆群单位元。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yibo Gao",
+          "Rupert Li"
+        ],
+        "locator": "arXiv:2008.10079v1, §6, Conjecture 6.4, printed and PDF p. 24.",
+        "path": "README.md",
+        "prior_credit": "Gao and Li, Proposition 6.3 and the proof on pp. 24–25, prove that K₄ □ P₂ has the property, exclude all other clique sizes for j = 2, and exclude all i > 1 for j = 3. They report a SageMath check for 1 < i, j ≤ 50. TrureTuring's SandpileCompleteMaximalIdentity.result proves the full classification in the paper's equivalent reduced integer Laplacian formulation.",
+        "revision": "abcb64fcb61cc3ad5e3d0857b48ff501c6d6c422",
+        "sha256": "d6d5dde528c176717a5db10d93ec4c6ffc581c8ec1ccaeb019bd2d9f0c6929de"
+      },
+      "state": "preparing",
+      "target_digest": "d326d5dcd03cdd8c5c21d317ce1cbb07f98455827ee99212846cbd5c9625802e"
+    }
+  }
 }
