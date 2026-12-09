@@ -24,6 +24,30 @@
           "value": "这一分类确定了在完全图与路径图的无穷笛卡尔积族中，何时由顶点度数减一得到的配置能同时代表每个汇点对应的沙堆群单位元。"
         }
       },
+      "review": {
+        "boundary_cases": "i=2 or j=2 are included. i=1 and j=1 are excluded by the source. The graph has at least four vertices and every sink is admissible.",
+        "correspondence": {
+          "conclusion": "For every pair of allowed parameters, the all-sink reduced integer Laplacian image condition holds if and only if i=4 and j=2.",
+          "correspondence": "Both parameters independently range over integers greater than one, exactly represented by naturals with lower bound two. There is no ordering constraint between i and j. Fin i × Fin j is the Cartesian vertex set. The top simple graph is complete, pathGraph j has j vertices and consecutive adjacency, and boxProd_adj gives precisely the Cartesian adjacency rule. The full graph degree is cast to integers before subtracting one. Definition 2.1 gives this value for every nonsink vertex, and the paper establishes that the configuration is recurrent. The subscripts restrict both indices to nonsink vertices while each entry is from the full integer Laplacian. The integer witness gives precisely membership in the reduced Laplacian image. Section 2 identifies this membership with zero class, which for recurrent m_G is equivalent to being the recurrent identity. Definition 3.2 requires every sink. Each call of GaoLiMaximalIdentityAt supplies its own integer vector, as required by the source. Conjecture 6.4 asserts the unique exceptional product; Proposition 6.3 supplies the positive direction. The independent parameters and both directions are retained.",
+          "definitions": "Definition 2.1, maximal stable configuration m_G(v)=deg_G(v)−1; §2, reduced Laplacian integer quotient and unique recurrent representative; Definition 2.3, recurrent identity; Lemma 3.1; Definition 3.2, maximal identity at every sink. Cartesian product adjacency is defined on pp. 21–22.",
+          "hypotheses": "Independent i,j≥2. K_i and P_j are finite simple connected graphs. The sink may be any vertex of their Cartesian product.",
+          "reviewer": "site-review-ctVrnga2yb93YZdqFv2AYkNIeSbxrsQDYLxtWv6bi6o",
+          "scope": "Gao and Li, arXiv:2008.10079v1 (23 August 2020), §6 Conjecture 6.4 (p. 24); Definitions 2.1 and 2.3 (pp. 3, 5), Lemma 3.1 (p. 7), Definition 3.2 (p. 8), Cartesian product (pp. 21–22). The paper proves the special cases j=2,3 on pp. 24–25 and reports verification for 1<i,j≤50. The fixed TrureTuring declaration SandpileCompleteMaximalIdentity.result proves the full classification in the equivalent reduced integer Laplacian formulation. The other source questions are Question 3.5, Conjecture 5.3 and Conjecture 6.2, each independently scoped in this batch.",
+          "source_statement": "Conjecture 6.4: For i,j ∈ ℤ greater than one, the only Cartesian clique–path product with complete maximal identity is K₄ □ P₂. Proposition 6.3 proves the exceptional product."
+        },
+        "dependencies": "Mathlib SimpleGraph.Hasse, LapMatrix, Prod and the paper’s recurrent-identity characterization. Independently compiled target and exact solution with the pinned TrureTuring source.",
+        "domains": "All i,j∈ℕ with i,j≥2; Fin i×Fin j; integer vectors on the vertices other than the chosen sink.",
+        "evidence": {
+          "audit_sha256": "e1c570b6d632caad35765ea36cd803edf74de467b581d33522946fa31028a3cb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b3418ad3a48988e7d0b99d9525529b30c9c648672d0a0d21a7ffd0f90e32981"
+        },
+        "nonvacuity": "Proposition 6.3 establishes K₄ □ P₂. The fixed Lean proof constructs an integer witness for each of its eight sinks.",
+        "preparer": "site-publication-abcb64fcb61cc3ad5e3d0857b48ff501c6d6c422",
+        "reviewer": "site-review-ctVrnga2yb93YZdqFv2AYkNIeSbxrsQDYLxtWv6bi6o",
+        "source_sha256": "d6d5dde528c176717a5db10d93ec4c6ffc581c8ec1ccaeb019bd2d9f0c6929de",
+        "target_digest": "d326d5dcd03cdd8c5c21d317ce1cbb07f98455827ee99212846cbd5c9625802e"
+      },
       "source": {
         "authors": [
           "Yibo Gao",
@@ -35,7 +59,7 @@
         "revision": "abcb64fcb61cc3ad5e3d0857b48ff501c6d6c422",
         "sha256": "d6d5dde528c176717a5db10d93ec4c6ffc581c8ec1ccaeb019bd2d9f0c6929de"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d326d5dcd03cdd8c5c21d317ce1cbb07f98455827ee99212846cbd5c9625802e"
     }
   }
